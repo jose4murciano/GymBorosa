@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="borosa_accent">#55D9FF</color>
+    <color name="borosa_ink">#0B0D10</color>
+    <color name="borosa_surface">#14181D</color>
+    <color name="borosa_surface_high">#1C2128</color>
+    <color name="borosa_muted">#9AA4AF</color>
+    <color name="borosa_error">#FF6B6B</color>
+
+
+</resources>
