@@ -1,4 +1,4 @@
-package com.equipo5.gimnasio
+package com.equipo5.gymborosa
 
 import com.equipo5.gymborosa.R
 
