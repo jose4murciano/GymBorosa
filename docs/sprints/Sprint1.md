@@ -6,9 +6,9 @@
 - **Fechas:** del 03/12/2026 al 10/12/2026
 - **Trabajamos en:** la app Android (`GymBorosa`) y la documentación de `/docs`
 - **Equipo:**
-  - José María Murciano Jurado — Android / interfaz y repositorio simulado
-  - Juan Román Castillo González — documentación de análisis
-  - Juan Quero Pérez — pruebas y backlog
+  - José María Murciano Jurado — proyecto Android e interfaz de login
+  - Juan Quero Pérez — modelos, repositorio simulado y pruebas
+  - Juan Román Castillo González — análisis (casos de uso, E/R y pantallas), README y Sprint 1
 
 ## 2. Sprint backlog
 
@@ -18,11 +18,11 @@ backlog) y dejar la app empezada con el login funcionando contra el
 
 | ID | Tarea | Responsable | SP | Depende de | Estado |
 |---|---|---|---|---|---|
-| HU-00 | Modelos de datos y DTOs | José María | 2 | — | Hecha |
-| HU-01 | `GymRepository` + `FakeGymRepository` con datos de prueba | José María | 3 | HU-00 | Hecha |
-| HU-02 | Login en Android usando el repositorio | José María | 3 | HU-01 | Hecha |
-| HU-03 | Pantalla de clases | Juan Quero | 5 | HU-01, HU-02 | Pendiente |
-| HU-04 | Reservar/cancelar desde la interfaz | Juan Román | 5 | HU-03 | Pendiente |
+| HU-00 | Modelos de datos y DTOs | Juan Quero | 2 | — | Hecha |
+| HU-01 | `GymRepository` + `FakeGymRepository` con datos de prueba | Juan Quero | 3 | HU-00 | Hecha |
+| HU-02 | Login en Android usando el repositorio | José María (interfaz) y Juan Quero (repositorio) | 3 | HU-01 | Hecha |
+| HU-03 | Navegación base de la app | José María | 3 | HU-01 | Pendiente |
+| HU-04 | Pantalla de clases con filtros y plazas libres | Juan Quero | 5 | HU-01, HU-03 | Pendiente |
 
 Apunte: en el Hito 1 pusimos Jetpack Compose en la planificación, pero el login
 de `GymBorosa` está hecho con Activities (Views/XML) y para este hito solo nos
@@ -31,23 +31,29 @@ se haga el resto.
 
 ## 3. Diario de trabajo
 
-- **03/12/2026**: creamos el proyecto `GymBorosa` y la pantalla de login
+- **03/12/2026**: José María creó el proyecto `GymBorosa` y la pantalla de login
   (validación del correo, mostrar/ocultar contraseña, «recuérdame» y la pantalla
   de bienvenida al entrar).
-- **03–10/12/2026**: hicimos el análisis del 3.1 (casos de uso, E/R, pantallas y
-  backlog) y después HU-00/HU-01/HU-02: modelos, repositorio simulado y login
-  conectado a él. No llegó a tiempo maquetar las pantallas de clases y reservas
-  (HU-03/HU-04), que quedan para el siguiente sprint; como el repositorio ya está
-  probado, solo faltará hacer la interfaz.
+- **03–10/12/2026**: entre los tres hicimos el análisis del 3.1: Juan Quero se
+  encargó del backlog, los casos de uso y el repositorio simulado, y Juan Román
+  del E/R, las pantallas y la redacción de este Sprint 1. Después HU-00/HU-01/
+  HU-02: modelos, repositorio y tests (Juan Quero) y conexión del login con el
+  repositorio (José María y Juan Quero). Juan Román actualizó además el README
+  del repositorio. También adelantamos el alta de socio (HU-19) con una pantalla
+  de registro conectada al repositorio simulado. No llegó a tiempo la navegación
+  ni las pantallas de clases y reservas (HU-03, HU-04 y HU-05), que quedan para
+  el siguiente sprint; como el repositorio ya está probado, solo faltará hacer
+  la interfaz.
 
 ## 4. Pruebas y seguridad
 
 Hicimos los tests unitarios del `FakeGymRepository` (JUnit). Cubren: login
-válido y contraseña incorrecta, reservar gastando una sesión, intentar reservar
-dos veces la misma clase, reservar sin sesiones, clase completa, cancelar
-devolviendo la sesión, cancelar con menos de 2 horas (no se puede) y el QR que
-solo vale una vez y caduca a los 5 minutos. Son 14 tests y pasan, además del
-`ExampleUnitTest`. También ejecutamos `assembleDebug` y generó el APK.
+válido y contraseña incorrecta, alta de socio (correo duplicado y normalización
+del correo), reservar gastando una sesión, intentar reservar dos veces la misma
+clase, reservar sin sesiones, clase completa, cancelar devolviendo la sesión,
+cancelar con menos de 2 horas (no se puede) y el QR que solo vale una vez y
+caduca a los 5 minutos. Son 17 tests y pasan, además del `ExampleUnitTest`.
+También ejecutamos `assembleDebug` y generó el APK.
 
 En cuanto a seguridad, de momento el login comprueba el formato del correo y no
 deja entrar sin sesión. El usuario de prueba está en los datos semilla del fake
@@ -75,5 +81,6 @@ contraseñas irán con hash en el servidor con JWT, como pusimos en el 2.5.
 Repositorio: https://github.com/jose4murciano/GymBorosa.git (el del equipo sigue
 siendo https://github.com/jose4murciano/GimnasioEquipo5.git).
 
-Para el siguiente sprint: HU-03 (pantalla de clases) y HU-04 (reservar/cancelar
-desde la interfaz), usando el repositorio que ya está hecho.
+Para el siguiente sprint: HU-03 (navegación base), HU-04 (pantalla de clases) y
+HU-05 (reservar/cancelar desde la interfaz), usando el repositorio que ya está
+hecho.

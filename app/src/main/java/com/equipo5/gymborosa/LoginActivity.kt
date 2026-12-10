@@ -15,14 +15,15 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.ComponentActivity
-import com.equipo5.gymborosa.data.FakeGymRepository
+import androidx.activity.result.contract.ActivityResultContracts
 import com.equipo5.gymborosa.data.GymRepository
+import com.equipo5.gymborosa.data.Repositorio
 
 class LoginActivity : ComponentActivity() {
 
     // Patrón Repository: la vista valida contra GymRepository.
     // En el Hito 3 esta instancia será el repositorio HTTP.
-    private val repository: GymRepository = FakeGymRepository()
+    private val repository: GymRepository = Repositorio.gym
 
     private val handler = Handler(Looper.getMainLooper())
     private var loading = false
@@ -36,6 +37,19 @@ class LoginActivity : ComponentActivity() {
     private lateinit var btnLogin: Button
     private lateinit var btnToggle: TextView
     private lateinit var cbRemember: CheckBox
+
+    // Al volver del registro, deja el correo escrito para solo poner la clave.
+    private val registroLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == RESULT_OK) {
+                val email = result.data?.getStringExtra(RegisterActivity.EXTRA_EMAIL).orEmpty()
+                if (email.isNotEmpty()) {
+                    etEmail.setText(email)
+                    etPassword.text?.clear()
+                    etPassword.requestFocus()
+                }
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,6 +72,9 @@ class LoginActivity : ComponentActivity() {
 
         btnToggle.setOnClickListener { togglePassword() }
         btnLogin.setOnClickListener { submit() }
+        findViewById<TextView>(R.id.btnRegister).setOnClickListener {
+            registroLauncher.launch(Intent(this, RegisterActivity::class.java))
+        }
 
         // Enter en el teclado envía el formulario
         etPassword.setOnEditorActionListener { _, actionId, _ ->

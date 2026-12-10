@@ -18,7 +18,7 @@ import java.time.LocalDateTime
  * plazo de cancelación y la caducidad del QR sean deterministas.
  */
 class FakeGymRepository(
-    private val usuarios: List<Usuario> = usuariosSemilla(),
+    private val usuarios: MutableList<Usuario> = usuariosSemilla().toMutableList(),
     val bonos: MutableList<Bono> = mutableListOf(bonoSemilla()),
     private val clases: List<Clase> = clasesSemilla(),
     private val ahora: () -> LocalDateTime = { LocalDateTime.now() }
@@ -48,6 +48,23 @@ class FakeGymRepository(
 
     override fun logout() {
         usuarioActual = null
+    }
+
+    // --------------------------------------------------------- Registro
+
+    override fun registrar(nombre: String, email: String, password: String): Usuario? {
+        val correo = email.trim()
+        // En la API real (HU-10) la unicidad del correo la garantiza la BD.
+        if (usuarios.any { it.email.equals(correo, ignoreCase = true) }) return null
+
+        val usuario = Usuario(
+            id = (usuarios.maxOfOrNull { it.id } ?: 0) + 1,
+            nombre = nombre.trim(),
+            email = correo,
+            password = password // solo mock: en el servidor irá con hash
+        )
+        usuarios += usuario
+        return usuario
     }
 
     // ------------------------------------------------------------ Clases

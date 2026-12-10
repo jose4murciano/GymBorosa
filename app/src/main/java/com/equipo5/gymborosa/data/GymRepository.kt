@@ -20,6 +20,12 @@ interface GymRepository {
     /** Devuelve el usuario si las credenciales son válidas; null si no. */
     fun login(email: String, password: String): Usuario?
 
+    /**
+     * Da de alta un socio nuevo (HU-19 en su versión simulada).
+     * Devuelve el usuario creado o null si el correo ya está registrado.
+     */
+    fun registrar(nombre: String, email: String, password: String): Usuario?
+
     fun logout()
 
     fun obtenerClases(): List<Clase>

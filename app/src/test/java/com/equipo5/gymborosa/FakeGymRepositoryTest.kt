@@ -42,6 +42,32 @@ class FakeGymRepositoryTest {
     }
 
     @Test
+    fun registro_crea_el_usuario_y_permite_iniciar_sesion() {
+        val creado = repo.registrar("Ana Pérez", "ana@borosa.es", "clave123")
+        assertNotNull(creado)
+        assertEquals("Ana Pérez", creado!!.nombre)
+
+        val sesion = repo.login("ana@borosa.es", "clave123")
+        assertNotNull(sesion)
+        assertEquals(creado.id, sesion!!.id)
+    }
+
+    @Test
+    fun registro_con_correo_ya_usado_devuelve_null() {
+        // El correo de la semilla no se puede repetir, aunque cambie el tamaño.
+        assertNull(repo.registrar("Otra Persona", "JOSE4MURCIANO@gmail.com", "otraclave"))
+    }
+
+    @Test
+    fun registro_normaliza_espacios_y_correo() {
+        val creado = repo.registrar("  Luis Gil  ", "  luis@borosa.es  ", "clave123")
+        assertNotNull(creado)
+        assertEquals("Luis Gil", creado!!.nombre)
+        assertEquals("luis@borosa.es", creado.email)
+        assertNotNull(repo.login("LUIS@borosa.es", "clave123"))
+    }
+
+    @Test
     fun obtenerClases_devuelve_el_catalogo_semilla_y_permite_filtrar() {
         val todas = repo.obtenerClases()
         assertTrue(todas.any { it.actividad == "CrossFit" })

@@ -12,9 +12,9 @@ Juan Quero Pérez.
 
 Esto es lo que hay hecho y lo que falta, para no mezclarlo:
 
-- **Hecho:** la app Android en `GymBorosa` con la pantalla de login
+- **Hecho:** la app Android en `GymBorosa` con las pantallas de login y registro
   funcionando contra el `FakeGymRepository` (datos simulados), los modelos de
-  datos y 14 tests unitarios del repositorio. El APK de debug se genera bien.
+  datos y 17 tests unitarios del repositorio. El APK de debug se genera bien.
 - **En diseño:** las pantallas están en Figma (ver enlaces abajo).
 - **Pendiente:** el resto de pantallas de la app (clases, reservas, bono/QR…),
   la API REST con Spring Boot y las dos webs en React. Son el Hito 3.
