@@ -15,14 +15,14 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import com.equipo5.gymborosa.data.FakeGymRepository
+import com.equipo5.gymborosa.data.GymRepository
 
 class LoginActivity : ComponentActivity() {
 
-    private companion object {
-        const val DEMO_EMAIL = "jose4murciano@gmail.com"
-        const val DEMO_PASSWORD = "borosa2026"
-        const val DEMO_MEMBER_NAME = "José María Murciano Jurado"
-    }
+    // Patrón Repository: la vista valida contra GymRepository.
+    // En el Hito 3 esta instancia será el repositorio HTTP.
+    private val repository: GymRepository = FakeGymRepository()
 
     private val handler = Handler(Looper.getMainLooper())
     private var loading = false
@@ -115,14 +115,16 @@ class LoginActivity : ComponentActivity() {
         setLoading(true)
 
         handler.postDelayed({
-            if (email.equals(DEMO_EMAIL, ignoreCase = true) && password == DEMO_PASSWORD) {
-                SessionStore.save(this, DEMO_MEMBER_NAME, cbRemember.isChecked)
+            // Validación contra el repositorio simulado (FakeGymRepository)
+            val usuario = repository.login(email, password)
+            if (usuario != null) {
+                SessionStore.save(this, usuario.nombre, cbRemember.isChecked)
                 goToMain()
             } else {
                 setLoading(false)
                 showError(errForm, "Correo o contraseña incorrectos.")
             }
-        }, 900) // simula la comprobación
+        }, 900) // simula la latencia de la petición
     }
 
     private fun setLoading(value: Boolean) {

@@ -1,148 +1,74 @@
-# Borosa Fitness Club - Plataforma Integral de Gestión de Gimnasio
+# Borosa Fitness Club
 
-Proyecto Integrador desarrollado para el ciclo formativo de **2º de Desarrollo de Aplicaciones Multiplataforma (DAM)** del *IES Virgen del Carmen* (Jaén).
+Proyecto de 2.º DAM (IES Virgen del Carmen, Jaén) para gestionar un gimnasio:
+los socios reservan clases desde el móvil, el personal gestiona socios, clases
+y pagos desde una web, y una pantalla en la sala muestra la clase actual y el
+aforo. Todo se conecta con una API REST.
 
-## 1. Descripción del Proyecto
+Autores: José María Murciano Jurado, Juan Román Castillo González y
+Juan Quero Pérez.
 
-Sistema informático completo y centralizado para la gestión integral de un centro deportivo con múltiples disciplinas (CrossFit, Yoga, Pilates, Spinning, etc.). El ecosistema se compone de diferentes aplicaciones sincronizadas a través de una API REST central:
+## Cómo está el proyecto ahora
 
-* [**App Android (Jetpack Compose):**](./android/) Destinada a los clientes para la consulta de horarios, reservas de clases, gestión de bonos, pagos en efectivo/Bizum, área social con mensajería, control de códigos QR de acceso y compra de equipamiento.
-* [**Web de Administración (React):**](./webAdmin/) Panel exclusivo para el personal autorizado para gestionar usuarios, bloquear/desbloquear cuentas, programar horarios semanales, validar pagos y controlar la asistencia.
-* [**Web de Clases (React):**](./webClases/) Interfaz en tiempo real optimizada para pantallas/televisiones en las salas de entrenamiento, mostrando los asistentes acreditados por QR y la información de la próxima sesión.
-* [**API REST (Spring Boot):**](./api/) Núcleo backend con persistencia relacional, seguridad basada en tokens JWT y comunicación externa para la gestión de stock de equipamiento.
+Esto es lo que hay hecho y lo que falta, para no mezclarlo:
 
----
+- **Hecho:** la app Android en `GymBorosa` con la pantalla de login
+  funcionando contra el `FakeGymRepository` (datos simulados), los modelos de
+  datos y 14 tests unitarios del repositorio. El APK de debug se genera bien.
+- **En diseño:** las pantallas están en Figma (ver enlaces abajo).
+- **Pendiente:** el resto de pantallas de la app (clases, reservas, bono/QR…),
+  la API REST con Spring Boot y las dos webs en React. Son el Hito 3.
 
-## 2. Arquitectura del Sistema
+En el Hito 1 pusimos Jetpack Compose para Android. El login que ya estaba hecho
+usa Activities con XML, así que de momento va en Views; el repositorio
+(`GymRepository`) no depende de la interfaz y sirve igual en cuanto se haga el
+resto de pantallas.
 
-La plataforma sigue una arquitectura cliente-servidor centralizada. Las aplicaciones cliente se comunican con una API REST desarrollada con Spring Boot, que gestiona la lógica de negocio, la seguridad y el acceso a la base de datos.
+## Estructura del repo
 
-```mermaid
-flowchart TB
-    subgraph CLIENTES["Aplicaciones cliente"]
-        direction LR
-        ANDROID["App Android<br/>Kotlin · Jetpack Compose"]
-        ADMIN["Web de Administración<br/>React"]
-        CLASES["Web de Clases<br/>React"]
-    end
+- `app/` — la aplicación Android (Kotlin).
+- `docs/` — la documentación: el apartado 3.1 del Hito 2 y el Sprint 1.
 
-    API["API REST<br/>Spring Boot · JWT · JPA"]
-    BD[("Base de datos relacional")]
-    STOCK["Servicio externo<br/>de gestión de stock"]
+## Probar la app
 
-    ANDROID -->|REST / HTTPS| API
-    ADMIN -->|REST / HTTPS| API
-    CLASES -->|Consulta de datos| API
+Ábrelo en Android Studio y ejecútalo en un emulador o en el móvil. Para entrar
+usa el usuario de prueba que trae el repositorio simulado:
 
-    API --> BD
-    API <--> |Integración externa| STOCK
+- Correo: `jose4murciano@gmail.com`
+- Contraseña: `borosa2026`
+
+También se puede comprobar desde terminal:
+
+```bash
+sh gradlew testDebugUnitTest assembleDebug
 ```
 
----
+## El plan del proyecto
 
-## 3. Tecnologías Utilizadas
+La idea sigue siendo la del Hito 1 (apartados 1 y 2 de la memoria):
 
-* **Desarrollo Móvil:** Kotlin, Jetpack Compose, Navigation Compose, MVVM, ViewModel, StateFlow, Cámara/Lector QR.
-* **Desarrollo Web:** React, componentes reutilizables, React Router, gestión de rutas protegidas y autenticación.
-* **Backend y Base de Datos:** Spring Boot, REST API, JPA/Hibernate, base de datos relacional, seguridad JWT y roles.
-* **Servicios Externos y DevOps:** Firebase, Docker, control de versiones con Git y despliegue en entornos locales/remotos (Raspberry Pi / AWS).
+- App Android para los socios: registro y login, clases y reservas, bono,
+  pagos simulados (efectivo/Bizum, sin pasarela real), área social, tienda de
+  equipamiento y QR de acceso.
+- Web de administración: socios, clases y horarios, bonos y validación de
+  pagos.
+- Web de sala: clase actual, asistentes acreditados y aforo en tiempo real.
+- API REST con Spring Boot, base de datos relacional y JWT.
 
----
+Fuera de alcance en esta versión: la pasarela bancaria real y la facturación
+electrónica automática.
 
-## 4. Organización del Trabajo y Gestión de Dependencias
+Trabajamos por sprints. Cada historia va con sus puntos estimados y de qué
+depende, por ejemplo `[3 SP] HU-02 Login Android — Depende de: HU-01`. El orden
+es siempre: modelos → repositorio simulado → pantallas, y no empezamos una
+tarea si la anterior no está terminada. La lista completa de historias está en
+el apartado 3.1.
 
-El desarrollo se organiza siguiendo una metodología ágil basada en Sprints. Cada tarea del tablero de trabajo cumple con dos reglas estrictas:
+## Documentación y enlaces
 
-1. **Estimación en Puntos de Historia (SP) o Horas:** Cada tarjeta incluye su peso estimado (ejemplo: `[5 SP] HU-01 - Login en Android`).
-2. **Declaración Explícita de Dependencias:** Ningún desarrollador inicia una tarea si su predecesora no está finalizada (`Depende de: [ID_HU]`).
-
-### Orden Lógico de Ejecución
-1. **Modelos de datos y DTOs:** Base estructural compartida.
-2. **Interfaz del Repositorio y FakeRepository (Mocks):** Datos simulados para permitir el desarrollo paralelo del frontend sin bloqueos.
-3. **Vistas e Interfaces Gráficas:** Pantallas en Android Compose y React que consumen los servicios simulados antes de conectar con la API real.
-
-```text
-[HU-00: Modelos DTO (2 SP)]
-       |
-       v (Bloquea a HU-01)
-[HU-01: FakeGymRepository (3 SP)]
-       |
-       v (Bloquea a HU-02)
-[HU-02: Pantalla Catálogo Compose (5 SP)]
-       |
-       v (Bloquea a HU-03)
-[HU-03: Botón Reserva & Descuento Bono (5 SP)]
-```
-
----
-
-## 5. Documentación de Análisis (`/docs`)
-
-Toda la documentación técnica y de análisis previo se centraliza en el directorio [`./docs/`](./docs/) siguiendo esta estructura:
-
-| Elemento de Análisis | Contenido Incluido | Propósito Técnico |
-| :--- | :--- | :--- |
-| **Diagrama de Casos de Uso (UML)** | Actores (*Cliente*, *Administrador*, *Sistema Lector QR*), límites del sistema y relaciones `<<include>>` / `<<extend>>`. | Delimita el alcance de cada aplicación y define los permisos y flujos obligatorios o condicionales. |
-| **Diagrama Entidad-Relación (E/R)** | Entidades principales (*Usuario*, *Bono*, *Clase*, *Reserva*, *Equipamiento*), claves primarias/foráneas y cardinalidades. | Estructura el esquema relacional y las tablas que genera JPA/Hibernate en la base de datos. |
-| **Prototipos de Interfaz (Wireframes)** | Bocetos y diseños de pantallas para la App Android y las aplicaciones web en React. | Guía la maquetación del Frontend utilizando datos simulados (*Mocks*). |
-| **Product Backlog Estimado** | Tabla maestra de Historias de Usuario (HUs) de todos los módulos con rol, prioridad, estimación y dependencias. | Secuencia el orden de desarrollo para evitar bloqueos técnicos entre equipos. |
-
-### Actores y Dependencias Funcionales Principales
-* **Cliente:** Consulta horarios, gestiona bonos, realiza pagos (Bizum/efectivo), compra equipamiento y accede mediante QR.
-* **Administrador:** Gestiona usuarios (altas, bloqueos/desbloqueos), programa horarios semanales, valida pagos y supervisa asistencia.
-* **Sistema Lector QR / Web de Clases:** Valida códigos de acceso y actualiza en tiempo real los asistentes en pantalla.
-* **Relaciones clave:** *Reservar Clase* incluye obligatoriamente (`<<include>>`) *Validar Autenticación JWT*; *Validar Acceso QR* puede extenderse (`<<extend>>`) a *Notificar Aforo Completo en Pantalla*.
-
----
-
-## 6. Ejecución, Calidad y Pruebas (Memoria Técnica)
-
-El seguimiento detallado de cada iteración se documenta semanalmente utilizando la plantilla oficial de Sprints. A continuación se detallan los criterios transversales aplicados al proyecto:
-
-### 6.1. Elaboración de la documentación técnica
-Mantenimiento continuo de la arquitectura cliente-servidor, diagramas UML, modelo E/R, wireframes y guías de despliegue en el repositorio.
-
-### 6.2. Grado de cumplimiento de las previsiones de orden y tiempo
-Comparativa semanal entre las horas/puntos estimados y el tiempo real invertido por cada miembro en los tableros de Sprint.
-
-### 6.3. Aplicación de criterios de calidad establecidos
-* **Backend:** Arquitectura en capas (Controller, Service, Repository), manejo global de excepciones y código limpio.
-* **Android:** Patrón arquitectónico MVVM, gestión reactiva del estado mediante `StateFlow` y desacoplamiento con repositorios.
-* **Web (React):** Componentización modular, reutilización de hooks y separación de lógica de negocio respecto a la vista.
-
-### 6.4. Normas de seguridad aplicadas
-* **Autenticación y Autorización:** Uso de tokens **JWT** sin estado en la API REST y control de acceso basado en roles (`ROLE_USER`, `ROLE_ADMIN`).
-* **Protección de Rutas y Cuentas:** Rutas protegidas en React según rol, validación de estado de cuenta (bloqueo de acceso a usuarios inactivos/bloqueados) y cifrado de credenciales.
-
-### 6.5. Localización y descripción de problemas
-Registro estructurado de incidencias técnicas detectadas durante el desarrollo (sincronización de estado en tiempo real en la Web de Clases, validación de lectura QR o integración con el servicio externo de stock).
-
-### 6.6. Propuesta razonada de soluciones alternativas
-Documentación de las decisiones técnicas tomadas ante bloqueos (uso de `FakeRepository` para desacoplar el desarrollo UI del backend, polling o WebSockets para la actualización de pantallas de sala, etc.).
-
-## 6.7. Batería de pruebas del sistema
-* **Pruebas de API REST:** Colecciones de validación de endpoints, códigos de estado HTTP y expiración/validez de tokens JWT.
-* **Pruebas de Integración:** Verificación de flujos críticos de negocio: registro -> compra/asignación de bono -> validación de pago por Admin -> reserva de clase -> lectura de QR -> actualización en Web de Clases.
-* **Pruebas de Interfaz:** Validación de usabilidad, navegación y adaptabilidad en dispositivos móviles y pantallas de sala.
-
----
-
-## 7. Plantilla de Seguimiento por Sprint
-
-Cada entrega semanal incorpora un registro con la siguiente estructura estándar:
-
-1. **Datos Generales del Sprint:** Número de Sprint, fechas, módulos trabajados y reparto de roles.
-2. **Planificación (Sprint Backlog):** Objetivo del MVP del sprint y tabla de tareas:
-   * `ID HU` | `Descripción` | `Responsable` | `Estimación (SP/H)` | `Depende de` | `Estado`
-3. **Diario de Trabajo y Seguimiento:** Avances diarios y cumplimiento de tiempos.
-4. **Pruebas de Calidad y Seguridad:** Resultados de validación de las HUs completadas.
-5. **Registro de Dificultades y Soluciones:** Tabla de incidencias técnicas y solución aplicada.
-6. **Entregables y Estado del Repositorio:** Enlaces a commits/ramas de entrega y evidencias visuales (capturas de pantalla).
-
----
-
-## 8. Autores
-
-* José María Murciano Jurado — 2º DAM, IES Virgen del Carmen (Jaén)
-* Juan Román Castillo González — 2º DAM, IES Virgen del Carmen (Jaén)
-* Juan Quero Pérez — 2º DAM, IES Virgen del Carmen (Jaén)
+- [Apartado 3.1 (Hito 2)](docs/3.1_Documentacion_Analisis_Hito2.md)
+- [Sprint 1](docs/sprints/Sprint1.md) y la
+  [plantilla del sprint rellenada](docs/sprints/Plantilla_Seguimiento_Sprint1_Cumplimentada.docx)
+- Diseño en Figma: https://www.figma.com/design/Kv3FfnZLYRRWRIG5FiGqHo/Sin-t%C3%ADtulo?node-id=0-1&t=XIblCnSIXWcMsSeF-1
+- Tablero Trello: https://trello.com/b/x64LGnKM/gym-borosa
+- Repositorio del equipo (Hito 1): https://github.com/jose4murciano/GimnasioEquipo5.git
