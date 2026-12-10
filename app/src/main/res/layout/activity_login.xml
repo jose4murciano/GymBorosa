@@ -14,39 +14,39 @@
 
         <!-- Marca -->
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="360dp"
+            android:layout_height="105dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/logo_borosa"
+                android:layout_width="102dp"
+                android:layout_height="106dp"
+                android:contentDescription="@string/app_name"
                 android:scaleType="centerCrop"
-                android:contentDescription="@string/app_name" />
+                android:src="@drawable/logo_borosa" />
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="148dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="127dp"
+                    android:layout_height="35dp"
                     android:text="BOROSA"
                     android:textColor="@android:color/white"
-                    android:textSize="15sp"
+                    android:textSize="25sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.2"
+                    android:layout_width="135dp"
+                    android:layout_height="42dp"
+                    android:letterSpacing="0.05"
                     android:text="FITNESS CLUB"
                     android:textColor="@color/borosa_accent"
-                    android:textSize="9sp" />
+                    android:textSize="28sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -57,7 +57,7 @@
             android:letterSpacing="0.2"
             android:text="— ÁREA DE SOCIOS"
             android:textColor="@color/borosa_accent"
-            android:textSize="10sp" />
+            android:textSize="18sp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -85,7 +85,7 @@
             android:layout_marginTop="28dp"
             android:text="Correo electrónico"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <EditText
@@ -121,7 +121,7 @@
             android:layout_marginTop="14dp"
             android:text="Contraseña"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
+            android:textSize="20sp"
             android:textStyle="bold" />
 
         <FrameLayout
